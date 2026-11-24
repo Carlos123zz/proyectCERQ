@@ -48,7 +48,7 @@ public class MapInputController : MonoBehaviour
 
             onInputChange.Invoke(MapDirection.Right);
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.JoystickButton5))
 
             onSelectLevel.Invoke();
 

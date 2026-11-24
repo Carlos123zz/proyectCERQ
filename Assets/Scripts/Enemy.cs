@@ -36,9 +36,10 @@ public class Enemy : MonoBehaviour
 
     }
 
-    public void Die()
+    public virtual void Die()
 
     {
+        StopAllCoroutines();
 
         isAlive = false;
 
