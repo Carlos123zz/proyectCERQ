@@ -57,20 +57,13 @@ public class RollController : MonoBehaviour
 
     }
 
-    private void Update()
-
+    public void TryRoll()
     {
-
-        if (canRoll && !isRolling && inputController.Roll)
-
+        if (canRoll && !isRolling)
         {
-
             Roll();
-
         }
-
     }
-
     private void Roll()
 
     {

@@ -60,14 +60,6 @@ public class JumpController : MonoBehaviour
 
             }
 
-            if (inputController.Jump)
-
-            {
-
-                Jump();
-
-            }
-
         }
 
         else
@@ -80,6 +72,14 @@ public class JumpController : MonoBehaviour
 
         }
 
+    }
+
+    public void TryJump()
+    {
+        if (characterController.isGrounded)
+        {
+            Jump();
+        }
     }
 
     public void Jump()

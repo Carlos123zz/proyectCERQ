@@ -26,7 +26,7 @@ public class MapController : MonoBehaviour
 
     }
 
-    public void MovePlayer(MapDirection direction)
+    public void MovePlayer(MoveDirection direction)
 
     {
 
@@ -38,7 +38,7 @@ public class MapController : MonoBehaviour
 
     }
 
-    private void CheckLevel(MapLevelData level, MapDirection direction)
+    private void CheckLevel(MapLevelData level, MoveDirection direction)
 
     {
 
