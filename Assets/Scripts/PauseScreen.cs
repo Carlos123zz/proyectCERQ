@@ -12,14 +12,15 @@ public class PauseScreen : MonoBehaviour
 
     private string soundName;
 
+    private bool isActive = false;
+
     public void Show()
 
     {
-
+        if (isActive) return;
+        isActive = true;
         SoundManager.instance.Play(soundName);
-
         Pause();
-
         animator.Play("Show");
 
     }
@@ -27,9 +28,9 @@ public class PauseScreen : MonoBehaviour
     public void Hide()
 
     {
-
+        if (!isActive) return;
+        isActive = true;
         Resume();
-
         animator.Play("Hide");
 
     }

@@ -22,6 +22,8 @@ public class scenecontroler : MonoBehaviour
 
     private string fadeOutAnimationName = "FadeOut";
 
+    private bool isActivated = false;
+
     private void Start()
 
     {
@@ -33,7 +35,8 @@ public class scenecontroler : MonoBehaviour
     public void GoToSceneWithFade(string sceneName)
 
     {
-
+        if (isActivated) return;
+        isActivated = true;
         StartCoroutine(LoadSceneWithFade(sceneName));
 
     }
