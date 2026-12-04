@@ -112,8 +112,7 @@ public class PlayerCollision : MonoBehaviour
         
         else if (other.CompareTag("Bullet"))
         {
-            if (invincibility.IsGhost)return;
-            onPlayerLose?.Invoke();
+            TryHitPlayer();
         }
 
         else if (other.CompareTag("Box"))
@@ -181,6 +180,11 @@ public class PlayerCollision : MonoBehaviour
                     item.Collect();                
             }
         }
+    }
+    public void TryHitPlayer()
+    {
+        if (invincibility.IsGhost)return;
+        onPlayerLose?.Invoke();
     }
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
