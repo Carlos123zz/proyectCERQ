@@ -1,7 +1,7 @@
 using UnityEngine;
-
 using UnityEngine.Events;
 
+ 
 public class PlayerCollision : MonoBehaviour
 
 {
@@ -16,11 +16,7 @@ public class PlayerCollision : MonoBehaviour
 
     [SerializeField]
 
-    private UnityEvent onLevelGemCollected;
-
-    [SerializeField]
-
-    private UnityEvent onMaskCollectted;
+    private UnityEvent onMaskCollected;
 
     [SerializeField]
 
@@ -36,6 +32,10 @@ public class PlayerCollision : MonoBehaviour
 
     [SerializeField]
 
+    private UnityEvent onLevelGemCollected;
+
+    [SerializeField]
+
     private UnityEvent<Transform> onCheckpointCollected;
 
     [SerializeField]
@@ -45,7 +45,7 @@ public class PlayerCollision : MonoBehaviour
     private Invincibility invincibility;
 
     private JumpController jumpController;
-
+ 
     private void Awake()
 
     {
@@ -55,7 +55,7 @@ public class PlayerCollision : MonoBehaviour
         jumpController = GetComponent<JumpController>();
 
     }
-
+ 
     private void OnTriggerEnter(Collider other)
 
     {
@@ -109,10 +109,13 @@ public class PlayerCollision : MonoBehaviour
             }
 
         }
-        
+
         else if (other.CompareTag("Bullet"))
+
         {
+
             TryHitPlayer();
+
         }
 
         else if (other.CompareTag("Box"))
@@ -130,9 +133,19 @@ public class PlayerCollision : MonoBehaviour
                     box.Break();
 
                 }
-
+ 
             }
 
+        }
+        else if (other.CompareTag("Boss"))
+        {
+            if (other.TryGetComponent(out Boss boss))
+            {
+                if (rollController.IsRolling && boss.CurrentState == BossState.Stun)
+                {
+                    other.GetComponent<Health>()?.TakeDamage(1);
+                }
+            }
         }
 
         else if (other.CompareTag("CheckPoint"))
@@ -150,56 +163,91 @@ public class PlayerCollision : MonoBehaviour
             }
 
         }
+
         else if (other.CompareTag("cliff"))
+
         {
+
             jumpController.HasGravity = false;
+
             onFall?.Invoke();
+
         }
 
         else if (other.CompareTag("Mask"))
+
         {
+
             if (other.TryGetComponent(out Item item))
+
             {
-                onMaskCollectted?.Invoke();
+
+                onMaskCollected?.Invoke();
+
                 item.Collect();
+
             }
+
         }
+
         else if (other.CompareTag("Continue"))
+
         {
-            if (other.TryGetComponent (out Item item))
+
+            if (other.TryGetComponent(out Item item))
+
             {
+
                 onContinueCollected?.Invoke();
+
                 item.Collect();
+
             }
+
         }
-            else if (other.CompareTag("LevelGem"))
+
+        else if (other.CompareTag("LevelGem"))
+
+        {
+
+            if (other.TryGetComponent(out Item item))
+
             {
-                if (other.TryGetComponent(out Item item))
-                {
-                    onLevelGemCollected?.Invoke();
-                    item.Collect();                
+
+                onLevelGemCollected?.Invoke();
+
+                item.Collect();
+
             }
+
         }
+
     }
+ 
     public void TryHitPlayer()
+
     {
-        if (invincibility.IsGhost)return;
+
+        if (invincibility.IsGhost) return;
         onPlayerLose?.Invoke();
+
     }
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
 
     {
 
+        Collider collider = hit.collider;
+
         if (hit.collider.CompareTag("Box"))
 
         {
 
-            if (hit.collider.TryGetComponent(out Box box))
+            if(collider.TryGetComponent(out Box box))
 
             {
 
-                if (IsCharacterOnTop(hit))
+                if (IsCharacterOnTop(hit)) 
 
                 {
 
@@ -208,27 +256,35 @@ public class PlayerCollision : MonoBehaviour
                     jumpController.Jump();
 
                 }
+
                 else if (invincibility.IsInvincible)
+
                 {
+
                     box.Break();
+
                 }
 
             }
-
         }
 
-    }
-
+            else if (collider.CompareTag("Boss"))
+            {
+                if (collider.TryGetComponent(out Boss boss))
+                {
+                    if (boss.CurrentState != BossState.Dead && 
+                    boss.CurrentState != BossState.Damaged)
+                    {
+                        TryHitPlayer();
+                    }
+                }
+            }
+        }
     private bool IsCharacterOnTop(ControllerColliderHit hit)
 
     {
 
         return hit.normal.y > 0.5f;
-
+ 
     }
-
-
 }
-
-
-
