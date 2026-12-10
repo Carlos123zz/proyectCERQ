@@ -17,7 +17,7 @@ MonoBehaviour:
   deathParticles: {fileID: 6303705789263756018, guid: a3a7922a019a70248a5fcb2345ab6a55, type: 3}
   stunParticles: {fileID: 7042172497536970874, guid: 2e31822d62327da43a2f2450d636bb15, type: 3}
   maxHealth: 3
-  attackRange: 2
+  attackRange: 3
   damageRange: 4
   moveSpeed: 5
   attackTime: 1
