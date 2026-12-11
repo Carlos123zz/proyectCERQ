@@ -31,6 +31,8 @@ public class PlayerCollision : MonoBehaviour
     private UnityEvent onFall;
 
     [SerializeField]
+    private UnityEvent onSpecialJump;
+    [SerializeField]
 
     private UnityEvent onLevelGemCollected;
 
@@ -279,7 +281,18 @@ public class PlayerCollision : MonoBehaviour
                     }
                 }
             }
+            else if (collider.CompareTag("Trampoline"))
+        {
+            if (IsCharacterOnTop(hit))
+            {
+                onSpecialJump?.Invoke();
+                if(collider.TryGetComponent(out Animator animator))
+                {
+                    animator.Play("Jump", 0,0f);
+                }
+            }
         }
+    }
     private bool IsCharacterOnTop(ControllerColliderHit hit)
 
     {

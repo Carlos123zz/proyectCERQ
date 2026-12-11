@@ -29,7 +29,7 @@ public class PauseScreen : MonoBehaviour
 
     {
         if (!isActive) return;
-        isActive = true;
+        isActive = false;
         Resume();
         animator.Play("Hide");
 
